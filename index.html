@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanishq Sagar | Computer Science and Design Student</title>
+<meta name="description" content="Portfolio of Tanishq Sagar, Computer Science and Design student at MITS Gwalior. Projects in aircraft design software and CPU architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blueprint:#16356b;
+  --blueprint-line:rgba(190,215,255,.16);
+  --chalk:#eaf2ff;
+  --paper:#f4f6fa;
+  --ink:#14213d;
+  --muted:#4b5876;
+  --signal:#ff6a2b;
+  --rule:#d5dbe8;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+
+/* Hero */
+.hero{
+  background:
+    linear-gradient(var(--blueprint-line) 1px,transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg,var(--blueprint-line) 1px,transparent 1px) 0 0/40px 40px,
+    var(--blueprint);
+  color:var(--chalk);
+  padding-bottom:4.5rem;
+}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;padding:1.5rem 0}
+nav .logo{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;list-style:none}
+nav ul a{text-decoration:none;font-weight:500;padding:.25rem 0;border-bottom:2px solid transparent}
+nav ul a:hover{border-color:var(--signal)}
+.hero-grid{display:grid;gap:2.5rem;align-items:center;padding-top:3rem}
+.hero h1{font-size:clamp(2.75rem,9vw,5.5rem);font-weight:800}
+.hero p.lead{margin-top:1.25rem;max-width:34rem;font-size:1.2rem;color:#cfdcf5}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:4px;font-weight:500;text-decoration:none;border:2px solid var(--chalk);transition:background .2s,color .2s}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#1a0d05}
+.btn.primary:hover{background:#ff8450;border-color:#ff8450}
+.btn.ghost:hover{background:var(--chalk);color:var(--blueprint)}
+.drawing{width:100%;height:auto;color:var(--chalk)}
+.drawing .foil{fill:none;stroke:var(--chalk);stroke-width:2.5;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out .3s forwards}
+.drawing .dim{stroke:var(--signal);stroke-width:1.5;fill:none}
+.drawing text{fill:var(--chalk);font:500 13px var(--body)}
+.drawing .chord{stroke:var(--chalk);stroke-width:1;stroke-dasharray:6 6;opacity:.6}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.drawing .foil{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* Sections */
+section{padding:5rem 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(1.9rem,5vw,2.75rem);margin-bottom:2rem}
+.two{display:grid;gap:2.5rem}
+.about p+p{margin-top:1rem}
+.about p{max-width:40rem}
+.edu{border-left:4px solid var(--signal);padding-left:1.25rem}
+.edu h3{font-size:1.4rem}
+.edu .meta{color:var(--muted);margin:.25rem 0 1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+.tags li{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:.2rem .85rem;font-size:.95rem}
+
+.skills{display:grid;gap:2rem}
+.skills h3{font-size:1.2rem;padding-bottom:.5rem;margin-bottom:1rem;border-bottom:2px solid var(--ink)}
+.skills ul{list-style:none}
+.skills li{padding:.35rem 0}
+
+.project{display:grid;gap:1rem;padding:2rem 0;border-top:1px solid var(--rule)}
+.project:first-of-type{border-top:0;padding-top:0}
+.project h3{font-size:1.6rem}
+.project .stack{color:var(--muted);font-size:.95rem}
+.project p{max-width:42rem}
+.project .tags li{background:transparent}
+.achievements{margin-top:3rem}
+.achievements h3{font-size:1.4rem;margin-bottom:1rem}
+.achievements ul{padding-left:1.25rem;max-width:42rem}
+.achievements li{margin-bottom:.6rem}
+
+.contact{background:var(--ink);color:var(--chalk);border:0}
+.contact p{max-width:34rem;color:#c3cde4}
+.contact .links{display:grid;gap:1rem;margin-top:2rem;list-style:none}
+.contact .links a{display:inline-block;font-family:var(--display);font-size:1.35rem;font-weight:700;text-decoration:none;border-bottom:2px solid var(--signal);word-break:break-word}
+.contact .links span{display:block;font-size:.95rem;color:#9fb0d3}
+footer{background:var(--ink);color:#9fb0d3;font-size:.9rem;padding:1.5rem 0;border-top:1px solid rgba(255,255,255,.12)}
+
+@media (min-width:760px){
+  .hero-grid{grid-template-columns:1.1fr 1fr}
+  .two{grid-template-columns:1.2fr 1fr}
+  .skills{grid-template-columns:repeat(3,1fr)}
+  .project{grid-template-columns:1fr 2fr;gap:2.5rem}
+  .contact .links{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Tanishq Sagar</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Tanishq Sagar</h1>
+        <p class="lead">Computer Science and Design student at MITS Gwalior. I build things that are designed first and then engineered: aircraft design tools, custom processors, and fast web apps.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <svg class="drawing" viewBox="0 0 480 280" role="img" aria-label="Technical drawing of an airfoil with chord line and dimension marks">
+        <line class="chord" x1="40" y1="140" x2="440" y2="140"/>
+        <path class="foil" d="M40 140 C60 100 130 80 210 84 C300 88 380 118 440 140 C380 150 300 160 210 162 C130 164 70 158 40 140 Z"/>
+        <line class="dim" x1="40" y1="200" x2="440" y2="200"/>
+        <line class="dim" x1="40" y1="190" x2="40" y2="210"/>
+        <line class="dim" x1="440" y1="190" x2="440" y2="210"/>
+        <text x="215" y="226" text-anchor="middle">chord</text>
+        <line class="dim" x1="210" y1="60" x2="210" y2="84"/>
+        <text x="222" y="62">camber</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <h2>About me and education</h2>
+      <div class="two">
+        <div class="about">
+          <p>I'm a second-year student in Computer Science and Design. I like projects where a clear idea turns into something that works, whether that's a simulation running in the browser or a CPU wired up from logic gates.</p>
+          <p>Most of my work so far comes from coursework and team projects. I'm looking to take on internships and collaborations where I can keep building and learning.</p>
+        </div>
+        <div class="edu">
+          <h3>Madhav Institute of Technology &amp; Science</h3>
+          <p class="meta">Gwalior, Madhya Pradesh, India<br>Computer Science and Design, 2nd year (semester 3)</p>
+          <ul class="tags" aria-label="Current coursework">
+            <li>Data Structures</li>
+            <li>DBMS</li>
+            <li>Software Engineering</li>
+            <li>Web Technologies</li>
+            <li>Blockchain Technology</li>
+            <li>Cyber Security</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Technical skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Web</h3>
+          <ul>
+            <li>HTML and CSS</li>
+            <li>JavaScript</li>
+            <li>Responsive layouts</li>
+            <li>Git and GitHub</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Computer science</h3>
+          <ul>
+            <li>Python</li>
+            <li>Data structures</li>
+            <li>Databases (DBMS)</li>
+            <li>Software engineering</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hardware and systems</h3>
+          <ul>
+            <li>Digital logic with 74XX ICs</li>
+            <li>Logisim Evolution</li>
+            <li>Assembly language design</li>
+            <li>Blockchain and cyber security basics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects and achievements</h2>
+
+      <article class="project">
+        <div>
+          <h3>AeroLab</h3>
+          <p class="stack">College academic project</p>
+        </div>
+        <div>
+          <p>A UAV aircraft design tool that runs entirely in the browser from a single HTML file. It handles aerodynamic calculations and airfoil analysis, runs a 2D panel method CFD simulation, and includes an AI recommendation engine that suggests design choices.</p>
+          <ul class="tags" style="margin-top:1rem">
+            <li>HTML</li><li>JavaScript</li><li>CFD</li><li>Airfoil analysis</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>4-bit CPU with custom assembly</h3>
+          <p class="stack">Team ForgeX, with Tejaswa Daboria<br>Mentor: Mr. Rohit Agrawal</p>
+        </div>
+        <div>
+          <p>We designed and built a 4-bit CPU from 74XX series logic ICs, simulated it in Logisim Evolution, and wrote our own assembly language, Tejssembly, with a compiler in Python that turns programs into machine code for the CPU.</p>
+          <ul class="tags" style="margin-top:1rem">
+            <li>74XX ICs</li><li>Logisim Evolution</li><li>Python</li><li>Compiler design</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="achievements">
+        <h3>Achievements</h3>
+        <ul>
+          <li>Designed an assembly language and compiler for a CPU built from scratch.</li>
+          <li>Built a working CFD panel-method solver inside a single-file web app.</li>
+          <!-- Add your certificates, hackathons, or awards here as new <li> items. -->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Open to internships, project collaborations, and conversations about design and engineering. Email is the fastest way to reach me.</p>
+      <ul class="links">
+        <li><span>Email</span><a href="mailto:your.email@example.com">your.email@example.com</a></li>
+        <li><span>GitHub</span><a href="https://github.com/your-username">github.com/your-username</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/your-profile">linkedin.com/in/your-profile</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Tanishq Sagar. MITS Gwalior.</div>
+</footer>
+
+</body>
+</html>
